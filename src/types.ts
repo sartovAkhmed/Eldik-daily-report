@@ -33,7 +33,7 @@ export interface DailyReportInput {
 
 export type SplitMode = "equal" | "manual";
 
-export type PaymentStatus = "pending" | "paid";
+export type PaymentStatus = "pending" | "paid" | "failed"; // пример
 
 export interface SplitBillParticipant {
   id: string;

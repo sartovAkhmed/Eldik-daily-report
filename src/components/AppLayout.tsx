@@ -6,14 +6,15 @@ interface AppLayoutProps {
   children?: ReactNode;
 }
 
-const iconProps = {
-  width: 18,
-  height: 18,
+const iconProps: React.SVGProps<SVGSVGElement> = {
+  viewBox: "0 0 20 20",
+  width: 20,
+  height: 20,
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.6,
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
+  strokeWidth: 2,
+  strokeLinecap: "round", // вместо строки, просто одно из допустимых
+  strokeLinejoin: "round", // тоже
 };
 
 const navItems = [

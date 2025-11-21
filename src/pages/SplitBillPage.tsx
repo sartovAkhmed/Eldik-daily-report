@@ -51,7 +51,7 @@ const createParticipants = (
       id,
       name: `Участник ${index + 1}`,
       amount,
-      status: "pending",
+      status: "pending" as PaymentStatus,
       payLink: buildPayLink(checkId, id, amount),
     };
   });
@@ -200,14 +200,15 @@ export const SplitBillPage = () => {
     next: Partial<SplitBillParticipant>
   ) => {
     setCheck((previous) => {
-      if (!previous) {
-        return previous;
-      }
+      if (!previous) return previous;
+
       const updated = previous.participants.map((participant) => {
-        if (participant.id !== participantId) {
-          return participant;
-        }
-        const merged = { ...participant, ...next };
+        if (participant.id !== participantId) return participant;
+
+        // Копируем данные
+        const merged: SplitBillParticipant = { ...participant, ...next };
+
+        // Если передана новая сумма — обновляем payLink
         if (next.amount !== undefined) {
           merged.payLink = buildPayLink(
             previous.id,
@@ -215,8 +216,15 @@ export const SplitBillPage = () => {
             merged.amount
           );
         }
+
+        // Если передан статус как string, приводим к PaymentStatus
+        if (next.status) {
+          merged.status = next.status as PaymentStatus;
+        }
+
         return merged;
       });
+
       return { ...previous, participants: updated };
     });
   };
@@ -242,7 +250,10 @@ export const SplitBillPage = () => {
         participant.id === participantId
           ? {
               ...participant,
-              status: participant.status === "paid" ? "pending" : "paid",
+              status:
+                participant.status === "paid"
+                  ? ("pending" as PaymentStatus)
+                  : ("paid" as PaymentStatus),
             }
           : participant
       );
